@@ -1,16 +1,60 @@
-# This is a sample Python script.
-
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+import random
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+class Cat:
+
+    def __init__(self,name):
+        self.name=name
+        self.gladness=50
+        self.progress=0
+        self.alive=True
+
+    def to_goout(self):
+        print("Miyav miyav")
+        self.progress+=0.12
+        self.gladness-=5
+
+    def to_sleep(self):
+        print("Miyav miyav")
+        self.gladness+=3
+
+    def to_eat(self):
+        print("Miyav miyav")
+        self.gladness+=5
+        self.progress-=0.1
+
+    def is_alive(self):
+        if self.progress<-0.5:
+            print("Cast out")
+            self.alive=False
+        elif self.gladness<=0:
+            print("Depression")
+            self.alive=False
+        elif self.progress>5:
+            print("Passed externally")
+            self.alive=False
+
+    def end_of_day(self):
+        print(f"Gladness={self.gladness}")
+        print(f"Progress={self.progress}")
+
+    def live(self,day):
+        day=" Day "+str(day)+" of "+self.name+" life "
+        print(f"day: {day}")
+        live_cube=random.randint(1,3)
+        if live_cube==1:
+            self.to_goout()
+        elif live_cube==2:
+            self.to_sleep()
+        elif live_cube==3:
+            self.to_eat()
+        self.end_of_day()
+        self.is_alive()
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+Robert=Cat(name="Robert")
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+for day in range(365):
+    if Robert.alive==False:
+        break
+    Robert.live(day)
